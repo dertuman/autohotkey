@@ -1,0 +1,384 @@
+{
+  "title": "Caps Lock Layer (full)",
+  "rules": [
+    {
+      "description": "Caps Lock as a hold-layer. Tap alone = Caps Lock toggle. Hold + key = shortcut. (JKLI = arrows; C/V/X/Z/Y/A/F/R/D/H/S/T/W/P = command shortcuts; N/?/1 = ñ/¿/¡; U = console.log)",
+      "manipulators": [
+
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "caps_lock",
+            "modifiers": { "optional": ["any"] }
+          },
+          "to": [
+            { "set_variable": { "name": "caps_layer", "value": 1 } }
+          ],
+          "to_after_key_up": [
+            { "set_variable": { "name": "caps_layer", "value": 0 } }
+          ],
+          "to_if_alone": [
+            { "key_code": "caps_lock", "hold_down_milliseconds": 100 }
+          ]
+        },
+
+        {
+          "type": "basic",
+          "from": { "key_code": "l", "modifiers": { "mandatory": ["command", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "right_arrow", "modifiers": ["left_option", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "j", "modifiers": { "mandatory": ["command", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "left_arrow", "modifiers": ["left_option", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "l", "modifiers": { "mandatory": ["control", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "right_arrow", "modifiers": ["left_option", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "j", "modifiers": { "mandatory": ["control", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "left_arrow", "modifiers": ["left_option", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "l", "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "right_arrow", "modifiers": ["left_option", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "j", "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "left_arrow", "modifiers": ["left_option", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "l", "modifiers": { "mandatory": ["command"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "right_arrow", "modifiers": ["left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "j", "modifiers": { "mandatory": ["command"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "left_arrow", "modifiers": ["left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "l", "modifiers": { "mandatory": ["control"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "right_arrow", "modifiers": ["left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "j", "modifiers": { "mandatory": ["control"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "left_arrow", "modifiers": ["left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "l", "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "right_arrow", "modifiers": ["left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "j", "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "left_arrow", "modifiers": ["left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "l", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "right_arrow", "modifiers": ["left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "j", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "left_arrow", "modifiers": ["left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+
+        {
+          "type": "basic",
+          "from": { "key_code": "i", "modifiers": { "mandatory": ["command", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "up_arrow", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "k", "modifiers": { "mandatory": ["command", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "down_arrow", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "i", "modifiers": { "mandatory": ["command"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "up_arrow", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "k", "modifiers": { "mandatory": ["command"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "down_arrow", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "i", "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "up_arrow", "modifiers": ["left_option", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "k", "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "down_arrow", "modifiers": ["left_option", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "i", "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "up_arrow", "modifiers": ["left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "k", "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "down_arrow", "modifiers": ["left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "i", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "up_arrow", "modifiers": ["left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "k", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "down_arrow", "modifiers": ["left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "j", "modifiers": { "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "left_arrow" }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "k", "modifiers": { "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "down_arrow" }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "l", "modifiers": { "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "right_arrow" }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "i", "modifiers": { "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "up_arrow" }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+
+        {
+          "type": "basic",
+          "from": { "key_code": "c", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "c", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "x", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "x", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "v", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "v", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "a", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "a", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "z", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "z", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "z", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "z", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "y", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "z", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+
+        {
+          "type": "basic",
+          "from": { "key_code": "f", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "f", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "f", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "f", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "h", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "h", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "h", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "f", "modifiers": ["left_command", "left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "r", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "r", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "r", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "r", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "d", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "d", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "s", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "s", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "s", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "s", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "t", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "t", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "t", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "t", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "w", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "w", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "w", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "w", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "p", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "p", "modifiers": ["left_command", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "p", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "p", "modifiers": ["left_command"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+
+        {
+          "type": "basic",
+          "from": { "key_code": "n", "modifiers": { "mandatory": ["shift"], "optional": ["caps_lock"] } },
+          "to": [
+            { "key_code": "n", "modifiers": ["left_option"] },
+            { "key_code": "n", "modifiers": ["left_shift"] }
+          ],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "n", "modifiers": { "optional": ["caps_lock"] } },
+          "to": [
+            { "key_code": "n", "modifiers": ["left_option"] },
+            { "key_code": "n" }
+          ],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "slash", "modifiers": { "optional": ["any"] } },
+          "to": [{ "key_code": "slash", "modifiers": ["left_option", "left_shift"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "1", "modifiers": { "optional": ["caps_lock"] } },
+          "to": [{ "key_code": "1", "modifiers": ["left_option"] }],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        },
+
+        {
+          "type": "basic",
+          "from": { "key_code": "u", "modifiers": { "optional": ["any"] } },
+          "to": [
+            { "key_code": "c" },
+            { "key_code": "o" },
+            { "key_code": "n" },
+            { "key_code": "s" },
+            { "key_code": "o" },
+            { "key_code": "l" },
+            { "key_code": "e" },
+            { "key_code": "period" },
+            { "key_code": "l" },
+            { "key_code": "o" },
+            { "key_code": "g" },
+            { "key_code": "9", "modifiers": ["left_shift"] },
+            { "key_code": "open_bracket", "modifiers": ["left_shift"] }
+          ],
+          "conditions": [{ "type": "variable_if", "name": "caps_layer", "value": 1 }]
+        }
+
+      ]
+    }
+  ]
+}

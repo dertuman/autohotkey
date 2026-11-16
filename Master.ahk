@@ -238,34 +238,6 @@ F23 & v::
   send ^{v}
 return
 
-CapsLock & 2::
-  send ^{2}
-return
-
-F23 & 2::
-  send ^{2}
-return
-
-CapsLock & 3::
-  send ^{3}
-return
-
-F23 & 3::
-  send ^{3}
-return
-
-CapsLock & 4::
-  send ^{4}
-return
-
-F23 & 4::
-  send ^{4}
-return
-
-CapsLock & 5::
-  send ^{5}
-return
-
 ; Refresh the browser
 CapsLock & r::
   send ^{r}
